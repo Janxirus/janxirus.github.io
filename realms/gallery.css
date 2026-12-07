@@ -1,0 +1,12 @@
+.xgrid .realm-card{grid-column:1/-1}.realm-card .xi{background:#171123;min-height:140px;padding:.5rem}.realm-card .xi img{object-fit:contain!important;width:100%;height:auto;max-height:210px}
+.pxm h3 a{color:inherit;text-underline-offset:.18em}.pxm h3 a:hover{color:var(--blue2)}.pxm .px-fallback{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line2);border-radius:8px;background:#1a1530;color:#c4a6ff;font:600 16px var(--display)}
+
+/* The original Shardlight theme lab uses these same site-level classes.
+   Cap the desktop rail so the additional themes don't push the footer down. */
+@media(min-width:861px){#menu-realms .chips{max-height:595px;overflow-y:auto;scrollbar-width:none}#menu-realms .chips::-webkit-scrollbar{display:none}}
+#menu-realms .theme-motion{padding:0;border:0;background:none;color:var(--blue2);font:500 12px var(--body);cursor:pointer}
+#menu-realms .ba-box:focus-within{outline:2px solid var(--blue2);outline-offset:3px}
+#menu-realms .chip:focus-visible{outline-offset:-2px}
+html.day #menu-realms .vget,html.day #menu-realms .theme-motion{color:#d4d2ee}
+
+#menu-realms .chips{position:relative}
