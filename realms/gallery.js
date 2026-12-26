@@ -12,7 +12,7 @@
     sv: ['Riktiga texturer från resurspaketet. Prova att jämföra med originalet.', 'Dra handtaget för att jämföra originalet med Menu Realms.', 'Pausa rotationen', 'Starta rotationen', 'Inventarium', 'Kista', 'Ugn'],
     ar: ['رسومات فعلية من حزمة الموارد. جرّب المقارنة بالشكل الأصلي.', 'اسحب المقبض لمقارنة الشكل الأصلي مع Menu Realms.', 'أوقف التبديل التلقائي', 'شغّل التبديل التلقائي', 'المخزون', 'الصندوق', 'الفرن']
   };
-  let cur = 0, kind = 'inv', comparing = false, auto = !reduced.matches, inView = false, anim;
+  let cur = 0, kind = 'inv', comparing = false, auto = false, inView = false, anim;
   let interacting = false;
   const text = () => labels[document.documentElement.lang] || labels.en;
   const kinds = ['inv','chest','furnace'];
@@ -88,5 +88,10 @@
   new MutationObserver(()=>{label();draw(cur,false)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   reduced.addEventListener('change',()=>{if(reduced.matches) stop();label()});
   setInterval(()=>{if(auto&&!comparing&&inView&&!interacting&&!document.hidden)draw((cur+1)%rows.length,true)},2600);
+  $('realm-catalog-jump')?.addEventListener('click',()=>{
+    stop();
+    const catalog=$('realm-catalog');
+    if(catalog){catalog.focus({preventScroll:true});catalog.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
+  });
   label();draw(0,false);
 })();
