@@ -10,3 +10,24 @@
 html.day #menu-realms .vget,html.day #menu-realms .theme-motion{color:#d4d2ee}
 
 #menu-realms .chips{position:relative}
+
+/* Named downloads are independent of the rotating comparison preview. */
+#menu-realms .realm-choice,#menu-realms #realm-catalog{margin:0 0 1.5rem;padding:clamp(14px,2.4vw,24px);border:1px solid var(--line2);border-radius:16px;background:var(--card,#171123)}
+#menu-realms .realm-choice-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#menu-realms .realm-choice-head>div{flex:1 1 270px;min-width:0}
+#menu-realms .realm-choice-head h3{margin:0 0 5px;font:700 clamp(20px,3vw,26px) var(--display)}
+#menu-realms .realm-choice-head p{margin:0;line-height:1.55}
+#menu-realms .realm-featured,#menu-realms .realm-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+#menu-realms .realm-featured{grid-template-columns:repeat(3,minmax(0,1fr))}
+#menu-realms .realm-option{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:inherit;min-width:0;border:1px solid var(--line2);border-radius:12px;padding:12px;transition:border-color .15s ease;background:#171123}
+#menu-realms .realm-option:hover,#menu-realms .realm-option:focus-visible{border-color:var(--blue2);outline:2px solid var(--blue2);outline-offset:2px}
+#menu-realms .realm-option img{height:clamp(88px,12vw,145px);width:100%;object-fit:contain;image-rendering:pixelated;background:#110d1b;border-radius:8px}
+#menu-realms .realm-option-name{font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+#menu-realms .realm-option small{font-size:12px;opacity:.8}
+#menu-realms .realm-option-cta{margin-top:auto;color:#c5b5ff;font-size:12px;font-weight:600}
+#menu-realms .realm-option{color:#f3eefc}
+#menu-realms #realm-catalog{margin-top:24px;scroll-margin-top:100px}
+#menu-realms .realm-group-title{margin:22px 0 9px;font-weight:600}
+@media(max-width:600px){#menu-realms .realm-featured{grid-template-columns:repeat(2,minmax(0,1fr))}#menu-realms .realm-featured .realm-option:last-child{grid-column:1/-1}#menu-realms .realm-options{grid-template-columns:repeat(2,minmax(0,1fr))}#menu-realms .realm-option{padding:9px}#menu-realms .realm-option-cta{font-size:11px}}
+@media(max-width:345px){#menu-realms .realm-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#menu-realms .realm-option{transition:none}}
