@@ -91,7 +91,7 @@
   $('realm-catalog-jump')?.addEventListener('click',()=>{
     stop();
     const catalog=$('realm-catalog');
-    if(catalog){catalog.focus({preventScroll:true});catalog.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'});}
+    if(catalog){catalog.focus({preventScroll:true});catalog.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
   });
   label();draw(0,false);
 })();

@@ -31,3 +31,7 @@ html.day #menu-realms .vget,html.day #menu-realms .theme-motion{color:#d4d2ee}
 @media(max-width:600px){#menu-realms .realm-featured{grid-template-columns:repeat(2,minmax(0,1fr))}#menu-realms .realm-featured .realm-option:last-child{grid-column:1/-1}#menu-realms .realm-options{grid-template-columns:repeat(2,minmax(0,1fr))}#menu-realms .realm-option{padding:9px}#menu-realms .realm-option-cta{font-size:11px}}
 @media(max-width:345px){#menu-realms .realm-options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#menu-realms .realm-option{transition:none}}
+
+#menu-realms .realm-option small{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] #menu-realms .realm-option small{text-align:right}
+html[lang="ar"] #menu-realms .realm-choice-head h3{font-family:var(--body);line-height:1.55}
