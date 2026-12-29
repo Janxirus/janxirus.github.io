@@ -908,6 +908,7 @@ html[lang="ar"] .pt{letter-spacing:0}
 
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="realms/gallery.css">
+<link rel="stylesheet" href="mods/show.css">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><img class="px" src="cube.png" alt=""><b>Loading world</b><div class="ld-bar"><i id="ld-fill"></i></div><span id="ld-tip">Generating terrain…</span></div></div>
@@ -980,6 +981,8 @@ html[lang="ar"] .pt{letter-spacing:0}
         <div class="xb"><span class="xk" data-i18n="mrKicker">Minecraft Java · Resource packs</span><h3>Menu Realms</h3><p data-i18n="mrHome">See how 62 styles change Minecraft’s inventory, HUD and workstations. Pick a look, then download its UI and matching sounds.</p><span class="go" data-i18n="mrBrowse">Browse all 62 themes →</span></div></a>
       <a class="xcard fx wide" href="#pixelith"><div class="xi pxi"><img src="pixelith/core.png" alt="" loading="lazy"><img src="pixelith/hud.png" alt="" loading="lazy"><img src="pixelith/chat.png" alt="" loading="lazy"><img src="pixelith/inventory.png" alt="" loading="lazy"><img src="pixelith/map.png" alt="" loading="lazy"><img src="pixelith/journal.png" alt="" loading="lazy"><img src="pixelith/lens.png" alt="" loading="lazy"><img src="pixelith/builder.png" alt="" loading="lazy"><img src="pixelith/timers.png" alt="" loading="lazy"><img src="pixelith/party.png" alt="" loading="lazy"></div>
         <div class="xb"><span class="xk" data-i18n="x2">Minecraft · Mods</span><h3>Pixelith &amp; Aurelux</h3><p data-i18n="x3">Pick individual Pixelith mods for the tools you need, or explore Aurelux for lighting and weather.</p><span class="go" data-i18n="xo">Open →</span></div></a>
+      <a class="xcard fx wide" href="#packhold-stowhold"><div class="xi ps-x"><img src="mods/p/pack.webp" alt="" loading="lazy"><img src="mods/p/stow.webp" alt="" loading="lazy"></div>
+        <div class="xb"><span class="xk" data-i18n="ps0">Minecraft · Backpacks and storage</span><h3>Packhold &amp; Stowhold</h3><p data-i18n="ps1">Backpacks that grow with you and 17 chests with a life of their own. Look inside every menu.</p><span class="go" data-i18n="xo">Open →</span></div></a>
       <a class="xcard fx" href="#apps"><div class="xi apps"><img src="notchx/icon.png" alt="" loading="lazy"><img src="client-home.jpg" alt="" loading="lazy"><img src="mediavault-home.jpg" alt="" loading="lazy"></div>
         <div class="xb"><span class="xk" data-i18n="x6">Software · Apps</span><h3 data-i18n="x11">Apps</h3><p data-i18n="x7">Xirus Isle, Shardlight Client and MediaVault. Desktop apps I design and code myself.</p><span class="go" data-i18n="xo">Open →</span></div></a>
       <a class="xcard fx" href="#services"><div class="xi c"><img class="px" src="cube.png" alt="" loading="lazy"></div>
@@ -1048,6 +1051,17 @@ html[lang="ar"] .pt{letter-spacing:0}
         <article><header><b>Journal · Timers</b><span>v1.1.0</span></header><ul><li data-i18n="pn7">Journal: note icons and colours, recipe to-dos and weekly stats.</li><li data-i18n="pn8">Timers: crop timers, furnace clocks and timer sounds.</li></ul></article>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="packhold-stowhold">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="ps0">Minecraft · Backpacks and storage</span>
+      <h2>Packhold &amp; Stowhold</h2>
+      <p data-i18n="ps2">Packhold is what you carry, Stowhold is where you keep it. Two mods for Minecraft 1.20.1 on Forge and 26.3 on Fabric. Pick one and look into its menus.</p>
+    </div>
+    <div id="ps"></div>
   </div>
 </section>
 
@@ -1367,7 +1381,7 @@ html[lang="ar"] .pt{letter-spacing:0}
     <a class="ri-l" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5V17h-4.5v-4.5h-5V17H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i18n="r0">Home</span></a>
     <h4 data-i18n="r1">Minecraft</h4>
     <a class="ri-l" href="#pixelith"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span data-i18n="r2">Mods</span></a>
-    <div class="subs"><a href="#pixelith">Pixelith</a><a href="#aurelux">Aurelux <em class="new" data-i18n="rnew">new</em></a></div>
+    <div class="subs"><a href="#pixelith">Pixelith</a><a href="#packhold-stowhold">Packhold &amp; Stowhold <em class="new" data-i18n="rnew">new</em></a><a href="#aurelux">Aurelux <em class="new" data-i18n="rnew">new</em></a></div>
     <a class="ri-l" href="#menu-realms"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 13h12M7 13v3m6-3v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Menu Realms</span></a>
     <h4 data-i18n="r5">Software</h4>
     <a class="ri-l" href="#apps"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 17.5h6M10 14.5v3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span data-i18n="r6">Apps</span></a>
@@ -1948,6 +1962,8 @@ const L10N={
      app:['أداة بسيطة للكمبيوتر بـ Java أو Python.','برنامج كامل بواجهة مصممة وملف تثبيت.','المشاريع الكبيرة نتفق على سعرها بعد ما نتكلم.']},
     tabs:{gui:'واجهات وحزم',mod:'مودات وإضافات',roblox:'روبلوكس',app:'برامج كمبيوتر'},lvl:['البداية','المتوسطة','الكاملة'],deliv:'مدة التسليم'}
 };
+Object.assign(L10N.sv.dict,{"ps0": "Minecraft · Ryggsäckar och förvaring", "ps1": "Ryggsäckar som växer med dig och 17 kistor med eget liv. Titta in i varje meny.", "ps2": "Packhold är det du bär med dig, Stowhold är där du förvarar det. Två moddar för Minecraft 1.20.1 på Forge och 26.3 på Fabric. Välj en och titta in i menyerna."});
+Object.assign(L10N.ar.dict,{"ps0": "ماينكرافت · حقائب وتخزين", "ps1": "حقائب تكبر معك و17 صندوق كل واحد له طبعه. شوف كل قائمة من الداخل.", "ps2": "Packhold للي تشيله معك، وStowhold للمكان اللي تخزن فيه. مودين لماينكرافت 1.20.1 على Forge و26.3 على Fabric. اختر واحد وشوف قوائمه."});
 L10N.en={rot:null,build:'I build',months:['January','February','March','April','May','June','July','August','September','October','November','December'],booking:m=>'Booking for '+m,
   andUp:' and up',quote:'Quote',quoteChat:'Quote after a short chat',under3:'under 3 days',days:'days',week:'week',weeks:'weeks',scope:'by scope',soundOn:'Sound on',soundOff:'Sound off',day:'Day',night:'Night',now:'building Pixelith and Aurelux',lvl:['Starter','Standard','Full'],deliv:'Delivery'};
 Object.assign(L10N.sv.dict,{"x3": "Välj Pixelith-moddarna du behöver eller utforska Aurelux för ljus och väder.", "t9": "publicerade Pixelith-moddar", "t10": "teman i Menu Realms", "t14": "Pixelith: Minecraft-verktyg, en modd i taget", "t15": "Mät byggen, kartlägg grottor, sortera förråd eller justera ljud. Kontrollera Minecraft-version och beroenden för varje Fabric-modd.", "pq6": "Kontrollera flikarna Files och Relations före installation. Beroendet av Core kan variera mellan versioner.", "g3": "Hitta Menu Realms och Pixelith på CurseForge, öppna Aurelux projektsida eller bläddra bland apparna.", "g5": "Välj dina Fabric-moddar och kontrollera Minecraft-version och beroenden för varje fil.", "g7": "Bläddra bland moddarna", "ga0": "CurseForge-projekt", "ga1": "Ljus, atmosfär och väder utan ett separat shaderpaket.", "au0": "Minecraft Java · Fabric", "au2": "<b>Ljus:</b> gyllene timmen, solskuggor, bloom och ljusstrålar.", "au3": "<b>Vatten:</b> reflektioner, krusningar och blänk.", "au4": "<b>Atmosfär:</b> dimma, norrsken, sandstormar, våta ytor och eldflugor.", "au5": "<b>Fotoläge:</b> skärpedjup, automatisk kvalitet och justerbara effekter.", "au7": "Fabric API", "au8": "Projektsidan är offentlig. Se Files för tillgängliga filer och Minecraft-versioner.", "au9": "inställningar", "au12": "Minecraft-utgåva", "mrKicker": "Minecraft Java · Resurspaket", "mrIntro": "En värld, 62 olika stilar. Välj ett tema och jämför inventarium, HUD och arbetsstationer med originalet.", "mrFree": "Gratis · Ingen moddladdare", "mrAll": "Öppna CurseForge", "mrSearch": "Hitta ett tema", "mrGroup": "Stil", "mrEmpty": "Inga träffar. Prova ett annat namn eller en annan stil.", "mrInventory": "Inventarium", "mrStations": "Arbetsstationer", "mrCaption": "Redigerad förhandsvisning med paketets grafik.", "mrZip": "Ladda ner UI + ljud", "mrFile": "Visa filinformation", "mrHow": "Så installerar du", "mrInstall": "Packa inte upp ZIP-filen. Öppna Alternativ → Resurspaket → Öppna paketmappen i Minecraft Java. Kopiera dit filen och aktivera ett visuellt tema i taget.", "mrHome": "Se hur 62 stilar ändrar inventariet, HUD och arbetsstationerna. Välj ett tema och ladda ner gränssnittet med matchande ljud.", "mrBrowse": "Bläddra bland alla 62 teman →", "t64": "Jag studerar programvaruteknik vid Blekinge tekniska högskola i Karlskrona. På fritiden bygger jag verktyg och spel jag själv vill använda, bland annat en Minecraft-launcher, Pixelith och Menu Realms.", "mrClassicIntro": "Välj ett tema och se hur det ändrar inventariet, kistan och ugnen. Alla 62 är gratis, med matchande ljud.", "mrChest": "Kista", "mrFurnace": "Ugn", "mrCompare": "Jämför med originalet", "mrVanilla": "Original"});
@@ -2069,5 +2085,7 @@ window.locDur=function(t){const c=LC();return t.replace('weeks',c.weeks).replace
 </script>
 <script src="realms/roster.js"></script>
 <script src="realms/gallery.js"></script>
+<script src="mods/data.js"></script>
+<script src="mods/show.js"></script>
 </body>
 </html>

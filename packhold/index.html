@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Packhold guide</title>
+<meta name="description" content="Player guide to Packhold, a backpack mod for Minecraft 1.20.1 and 26.3: build a pack in 3D, every recipe, module, pouch and menu.">
+<link rel="canonical" href="https://janxirus.github.io/packhold/">
+<link rel="icon" href="/logo-nav.png">
+<meta property="og:title" content="Packhold guide">
+<meta property="og:description" content="Player guide to Packhold, a backpack mod for Minecraft 1.20.1 and 26.3: build a pack in 3D, every recipe, module, pouch and menu.">
+<meta property="og:url" content="https://janxirus.github.io/packhold/">
+<meta property="og:image" content="https://janxirus.github.io/packhold/img/harness_worn.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Chapters">
+  <div class="scroll">
+    <a href="/#packhold-stowhold">← Janxirus</a><a href="#build">Pack builder</a><a href="#ingame">Pictures</a><a href="#start">First pack</a><a href="#workstations">Workstations</a><a href="#workshop">Chances</a><a href="#packs">Packs</a><a href="#pouches">Pouches</a><a href="#modules">Modules</a><a href="#gear">Gear</a><a href="#harness">Harness</a><a href="#looks">Looks</a><a href="#menus">Menus</a><a href="#controls">Controls</a><a href="#world">World</a><a href="#settings">Settings</a><a href="#new">New</a><a href="#items">All items</a>
+  </div>
+  <button id="find" class="btn" type="button">Search</button>
+</nav>
+
+<header id="build" class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Packhold guide</h1>
+      <p>Everything in the backpack mod, for Minecraft 26.3 on Fabric and 1.20.1 on Forge. Start by building the pack you want: turn it around, fill its sockets, and take the shopping list with you. Tap any item in this guide to see how it is made.</p>
+      <p class="note">This guide is for version 0.19. If you have an older one, see <a href="#new">what is new</a>. The mod was called Packwright before, and worlds from then open as they are.</p>
+    </div>
+    <div class="builder">
+      <div class="stage">
+        <canvas id="view" tabindex="0" aria-label="3D view of your pack. Drag to turn it."></canvas>
+        <p id="stats" aria-live="polite"></p>
+        <div class="turn"><button type="button" class="btn small" id="seeFront">Front</button><button type="button" class="btn small" id="seeSide">Side</button><span>Drag to turn</span></div>
+      </div>
+      <div class="controls">
+        <h2 class="sr">Your pack</h2>
+        <div class="row"><b id="lt">Pack</b><div class="seg" id="tier" role="group" aria-labelledby="lt"></div></div>
+        <div class="row"><b id="lg">Grade</b><div class="seg" id="grade" role="group" aria-labelledby="lg"></div></div>
+        <div class="row"><b id="ls">Sockets</b><div id="sockets" role="group" aria-labelledby="ls"></div></div>
+        <div id="combo" class="note" aria-live="polite"></div>
+        <label class="check" id="frameRow"><input type="checkbox" id="frame"><span>Expedition frame and bedroll, for one more socket</span></label>
+        <details id="style">
+          <summary>Style, colours, age, patches and flag</summary>
+          <div class="row"><b id="lst">Style</b><div class="seg" id="look" role="group" aria-labelledby="lst"></div></div>
+          <div class="row"><b id="ld">Leather dye</b><div class="sw" id="dye" role="group" aria-labelledby="ld"></div></div>
+          <div class="row"><b id="lh">Thread</b><div class="sw" id="thread" role="group" aria-labelledby="lh"></div></div>
+          <div class="row"><label for="age"><b>Hours worn</b> <span id="ageSay"></span></label><input type="range" id="age" min="0" max="10" step="0.5"></div>
+          <div class="row"><b id="lp">Trophy patches, up to four</b><div id="patches" class="picks" role="group" aria-labelledby="lp"></div></div>
+          <label class="check"><input type="checkbox" id="flag"><span>Fly a Team Flag in the pack’s colour</span></label>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band list" aria-labelledby="lh2">
+  <div class="wrap">
+    <div class="headrow"><h2 id="lh2">Shopping list for this pack</h2><label class="check"><input type="checkbox" id="stations"><span>Include the workstations</span></label></div>
+    <div class="two">
+      <div><h3>Gather</h3><div id="raw"></div><p class="note" id="rawNote"></p></div>
+      <div><h3>Then make, in this order</h3><ol id="order"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="ingame" class="band">
+  <div class="wrap">
+    <h2>See it in the game</h2>
+    <p class="lead">Every picture here is from the mod running in Minecraft. Tap a picture to see it large.</p>
+    <div class="chips" id="galJump" role="group" aria-label="Go to pictures of"></div>
+    <div id="gal"></div>
+  </div>
+</section>
+
+<section id="start" class="band dark">
+  <div class="wrap">
+    <h2>From first leather to Grandmaster</h2>
+    <p class="lead">Tick each step as you do it. This device remembers where you are.</p>
+    <div class="bar" aria-hidden="true"><i id="stepBar"></i></div>
+    <p id="stepSay" class="note" aria-live="polite"></p>
+    <ol id="steps"></ol>
+    <h3>Goals in the game</h3>
+    <p>Open the advancements screen with <kbd>L</kbd> and pick the Packhold tab. Each goal says what to do next, so you can also learn the mod from there.</p>
+    <details><summary id="goalSay"></summary><div class="cards" id="goals"></div></details>
+    <h3>Installing the mod</h3>
+    <p>Install Fabric Loader 0.20.1 or newer for Minecraft 26.3. Then put the mod’s <code>.jar</code> and Fabric API 0.169.0+26.3 in your <code>mods</code> folder.</p>
+    <p>Playing 1.20.1? There is a version for Forge 47.4.0, and it needs nothing else. It has no Trial Patch, and the Nesting module takes rabbit hide and a chest instead of a bundle.</p>
+    <p>Do you use a recipe viewer? JEI shows every recipe of this mod, and on 1.20.1 EMI does too. You don’t need either one.</p>
+  </div>
+</section>
+
+<section id="workstations" class="band">
+  <div class="wrap">
+    <h2>The workstations, step by step</h2>
+    <p class="lead">You work these by hand. While you hold one you see an outline of the room it takes. You can use any part of it, and breaking any part gives you the whole station back.</p>
+    <div id="howTo"></div>
+    <h3>On every station</h3>
+    <div id="nextAll"></div>
+    <h3>Stations inside your pack</h3>
+    <p>Four modules bring a normal Minecraft station along. Click the module’s name beside the pack to open it. Tabs lead to the others and back.</p>
+    <div class="coming inside" id="inside"></div>
+  </div>
+</section>
+
+<section id="workshop" class="band dark">
+  <div class="wrap">
+    <h2>Your chances at the bench</h2>
+    <p class="lead">Packs, pouches, modules and gear come out Rough, Fine or Masterwork by chance. Good materials and practice make better work more likely.</p>
+    <div class="game">
+      <div class="raise"><div class="row"><b id="ol">Leather</b><div class="seg" id="leather" role="group" aria-labelledby="ol"></div></div><div class="row"><b id="os">Thread on the spool</b><div class="seg" id="spool" role="group" aria-labelledby="os"></div></div></div>
+      <div class="row"><label for="practice"><b>Things you have stitched before:</b> <span id="practiceSay"></span></label><input type="range" id="practice" min="0" max="30" step="1"></div>
+      <div id="oddsBar" aria-hidden="true"></div>
+      <div class="grades" id="gradeCards"></div>
+      <div class="gamebar"><button type="button" class="btn big" id="stitch">Stitch</button><p id="stitchSay" aria-live="polite"></p></div>
+      <figure class="bench"><img src="img/bench.webp" alt="The bench menu: leather panels, copper buckles and string, with 60% Rough, 35% Fine and 5% Masterwork for a Basic Backpack" loading="lazy" width="708" height="856"><figcaption>The bench in the game. Point at the chances to see what they come from.</figcaption></figure>
+      <p class="note">One gilded thread does the work of 4 string. Practice stays with you when you die. Reinforced panels count as tanned, and so do Gilded, Master and Grandmaster packs, which take no leather.</p>
+    </div>
+    <h3 id="raise">Raise a grade later</h3>
+    <p>A pack, pouch, module or piece of gear isn’t stuck at its first grade. Put it back on the bench. It keeps its settings and what it holds.</p>
+    <div class="raise"><div class="row"><b id="rf">It is now</b><div class="seg" id="raiseFrom" role="group" aria-labelledby="rf"></div></div><div class="row"><b id="rw">Use</b><div class="seg" id="raiseWith" role="group" aria-labelledby="rw"></div></div></div>
+    <div id="raiseOut" class="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="packs" class="band">
+  <div class="wrap">
+    <h2>Six packs, each grown from the last</h2>
+    <p class="lead">Upgrades keep everything inside, and the dye, name and patches too.</p>
+    <div class="two tg"><div class="panel"><h3>The tier is the size</h3><p>Satchel, Basic, Reinforced, Gilded, Master, Grandmaster. You move up by adding better materials. The tooltip says it plainly, like “Tier: Master (4 of 5)”.</p></div><div class="panel"><h3>The grade is the stitching</h3><p>Rough, Fine or Masterwork, by chance. Every tier can be any grade, and a better grade opens more of its slots. Moving up a tier never lowers it.</p></div></div>
+    <figure class="wide"><img src="img/packs.webp" alt="The six packs in a row, from the small satchel to the dark Grandmaster Backpack" loading="lazy" width="1180" height="330"><figcaption>All six, drawn from the mod’s own models.</figcaption></figure>
+    <div id="packRows" class="gap"></div>
+    <div class="two">
+      <div>
+        <h3>Wearing it</h3>
+        <ul>
+          <li>Right-click with a pack in your hand to open it.</li>
+          <li>Sneak and right-click the air to wear it, or shift-click it in your inventory. It has its own place above your off hand, so you keep your chestplate on.</li>
+          <li>Press <kbd>B</kbd> to open the pack you wear.</li>
+          <li>On 1.20.1 with the Curios mod, it goes in the Curios back slot.</li>
+          <li>Your cape and folded elytra wings are hidden while you wear a pack. The wings come out when you glide.</li>
+          <li>Hover a pack in any inventory to peek at what it holds.</li>
+        </ul>
+        <h3>Setting it down</h3>
+        <ul>
+          <li>Sneak and right-click the ground to set it down. Anyone can open it like a chest.</li>
+          <li>Sneak and right-click it with an empty hand, or break it, to pick it up. Nothing inside is lost.</li>
+        </ul>
+        <h3>Keeping it safe</h3>
+        <p>If you die, your packs are set down close to where you fell. A pack item thrown in lava is still gone, unless it has a <a data-i="p:homeward_module"></a> module.</p>
+      </div>
+      <figure><img src="img/slot.webp" alt="The inventory with a diamond chestplate and leggings on, and a Basic Backpack in its own slot above the off hand" loading="lazy" width="720" height="676"><figcaption>The pack’s own slot, above your off hand.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pouches" class="band dark">
+  <div class="wrap">
+    <h2>Pouches keep one kind of thing together</h2>
+    <p class="lead">A pouch goes in a socket and opens beside the pack. Shift-clicked and picked-up items go to the right pouch before the pack.</p>
+    <div class="cards" id="pouchCards"></div>
+    <h3>Pick a size</h3>
+    <div class="seg" id="psize" role="group" aria-label="Pouch size"></div>
+    <div id="psizeOut" class="panel" aria-live="polite"></div>
+    <h3>Pouch modules</h3>
+    <p>Each pouch has two module slots on its flap. These modules only work for the pouch they sit on.</p>
+    <div class="cards" id="pmodCards"></div>
+    <h3>Big modules on a pouch</h3>
+    <p>Some pack modules fit in those two slots as well, and then work for that pouch alone. That saves a socket on the pack. Right-click one on its pouch to open its settings.</p>
+    <div class="seg" id="bigOn" role="group" aria-label="Pouch"></div>
+    <div id="bigOut" class="panel fits" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="modules" class="band">
+  <div class="wrap">
+    <h2>All 30 modules</h2>
+    <p class="lead">A module is a patch you put in a socket. While you wear the pack, it works by itself. Choose a grade to see what it can do.</p>
+    <div class="filters">
+      <div class="seg" id="mgrade" role="group" aria-label="Grade"></div>
+      <div class="chips" id="mfam" role="group" aria-label="Family"></div>
+      <input type="search" id="mq" placeholder="Find a module, such as ore or food" aria-label="Find a module">
+    </div>
+    <div id="mods"></div>
+    <div class="two">
+      <div>
+        <h3>Using them</h3>
+        <ul>
+          <li>Each module opens a panel beside the pack with an On/Off switch.</li>
+          <li>Click the name of a Kiln, Still, Workbench or Anvil Kit and it opens as the real station: a furnace, brewing stand, crafting table or anvil. Tabs beside it lead to your other stations and back to the pack.</li>
+          <li>The dot on a panel hides that part on the pack you wear. It keeps working. The dot on the pack itself hides everything.</li>
+          <li>The small tabs on the pack’s left and right edges put a whole side away.</li>
+          <li>Some have a nine-slot filter. Click a slot with an item to set it, or with an empty hand to clear it. The filter never uses up the item.</li>
+          <li>Right-click a filter slot to take a whole group, like all logs. A gold # marks it.</li>
+          <li>Buttons beside the filter fill it from the pack, copy and paste it, and set rules for damaged and enchanted items. See them in <a href="#screen">the pack screen</a>.</li>
+          <li>The stitch colour shows the grade: cream for Rough, blue for Fine, gold for Masterwork.</li>
+          <li>Hold <kbd>Z</kbd> on 26.3, or <kbd>G</kbd> on 1.20.1, to switch modules on and off without opening the pack.</li>
+        </ul>
+      </div>
+      <figure><img src="img/worn.webp" alt="A player seen from behind, wearing a Master Backpack with modules and gear hanging on the front and sides" loading="lazy" width="700" height="570"><figcaption>Each module hangs on the pack as its own small object: charms on the front, bigger things tied to the side, long tools in a side pocket. They move while they work.</figcaption></figure>
+    </div>
+    <h3>Better together</h3>
+    <p>Put these on the same pack and they help each other. The pack builder tells you when yours do.</p>
+    <div class="cards three" id="combos"></div>
+    <h3>From data packs</h3>
+    <p>Data packs can add their own modules. These four come with the mod:</p>
+    <div class="cards" id="dataCards"></div>
+  </div>
+</section>
+
+<section id="gear" class="band dark">
+  <div class="wrap">
+    <h2>Gear hangs on the pack and helps you travel</h2>
+    <p class="lead">Gear takes a socket, like a pouch does. Other players can see it on your back.</p>
+    <div class="cards" id="gearCards"></div>
+    <div class="two">
+      <div>
+        <h3>How much tanks hold</h3>
+        <div class="scroll"><table id="tankTable"></table></div>
+        <p class="note">Right-click a tank in your inventory with a full bucket or bottle to pour in, or with an empty one to take some out.</p>
+      </div>
+      <div><h3>A pet along for the walk</h3><p>A parrot or cat on the <a data-i="p:pet_perch"></a> is safe from harm, and stays with the pack when you set it down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harness" class="band">
+  <div class="wrap">
+    <h2>Hang a bed and a campfire on the outside</h2>
+    <p class="lead">A harness goes round any pack and takes no socket. It has loops for fittings, and each fitting carries one thing. Everyone sees what hangs there.</p>
+    <div class="two">
+      <div>
+        <ol class="plain">
+          <li><b>Buckle it on.</b> Take the harness on your cursor and right-click a pack in your inventory with it.</li>
+          <li><b>Open it.</b> The bar above the pack now has a button for the harness.</li>
+          <li><b>Put on fittings.</b> One of each kind, as many as the harness has loops. You can do this while you wear the pack.</li>
+          <li><b>Hang things up.</b> Set the pack down first. Then put a bed, lantern, bowl, campfire or wool in its fitting.</li>
+        </ol>
+        <p>Shears take the harness off, with everything on it. What finds no room beside your pouches and gear is folded away, so nothing sticks through anything else.</p>
+        <p class="note">Only a <a data-i="p:pack_lantern"></a> gives light. A lantern on the harness is for looks.</p>
+      </div>
+      <figure><img src="img/harness_worn.webp" alt="A player seen from behind, wearing a pack with a red bed, a lantern, a campfire and more on its harness" loading="lazy" width="960" height="720"><figcaption>A full harness on a worn pack.</figcaption></figure>
+    </div>
+    <h3>Five harnesses, one more loop each</h3>
+    <p>To make a better one, take the harness off the pack and use it at the bench.</p>
+    <div class="seg" id="harnessPick" role="group" aria-label="Harness"></div>
+    <div id="harnessOut" class="panel" aria-live="polite"></div>
+    <h3>Five fittings</h3>
+    <div class="cards three" id="fitCards"></div>
+    <figure class="gap"><img src="img/harness_menu.webp" alt="The harness menu: five loops with fittings and the thing that hangs in each" loading="lazy" width="960" height="720"><figcaption>The harness page. The upper row is for fittings, the lower one for what hangs in them.</figcaption></figure>
+  </div>
+</section>
+
+<section id="looks" class="band dark">
+  <div class="wrap">
+    <h2>Make it yours</h2>
+    <p class="lead">Try all of this on your own pack in the <a href="#build" id="openStyle">pack builder</a>.</p>
+    <div class="cards three">
+      <div class="card"><h3>Dye the leather</h3><p>Put a pack, pouch, pouch module or piece of gear in a crafting table with a dye.</p></div>
+      <div class="card"><h3>Change the thread</h3><p>At the bench: the item, one dye and 2 string.</p></div>
+      <div class="card"><h3>Let it age</h3><p>Leather darkens as you wear it: worn in after 1 hour, weathered after 4, seasoned after 10. You see it on your back, on the ground and on the icon.</p></div>
+      <div class="card"><h3>Stop the ageing</h3><p>Pick up <a data-i="honeycomb"></a> and right-click the pack with it. An axe scrapes the wax off.</p></div>
+      <div class="card"><h3>Name it</h3><p>Name a <a data-i="name_tag"></a> at an anvil, then right-click the pack with it. The pack takes the name and wears the tag.</p></div>
+      <div class="card"><h3>Sew on patches</h3><p>Right-click the pack with a patch, up to four. <a data-i="shears"></a> take the last one off.</p></div>
+      <div class="card"><h3>Fly a flag</h3><p>Right-click the pack with a <a data-i="p:team_flag"></a>. It flies in the pack’s dye colour, so your team can spot you from far away. Shears take it off.</p></div>
+    </div>
+    <h3>Three styles</h3>
+    <p>The mod looks like worn brown hide and stained canvas. Two more styles come with it, and they only change the look for you. Choose one in the <a href="#settings">settings menu</a>, under Screens.</p>
+    <div class="seg" id="style2" role="group" aria-label="Style"></div>
+    <p class="note" id="styleSay" aria-live="polite"></p>
+    <h3>Trophy patches</h3>
+    <p>Each takes a leather panel, 2 gold nuggets, 2 string and the trophy.</p>
+    <div class="cards" id="patchCards"></div>
+  </div>
+</section>
+
+<section id="menus" class="band">
+  <div class="wrap">
+    <h2>Choose how the menus look</h2>
+    <p class="lead">Every slot stays in its place, only the look changes. Choose one to see it on the same pack.</p>
+    <div class="seg" id="menuLook" role="group" aria-label="Menu look"></div>
+    <p id="menuLookSay" aria-live="polite"></p>
+    <figure id="menuLookPic" class="wide"></figure>
+    <h3>Each pack has its own leather</h3>
+    <p>In the Blocks look, a menu is made of the leather and metal of the pack you open.</p>
+    <div class="seg" id="menuTier" role="group" aria-label="Pack"></div>
+    <figure id="menuTierPic" class="wide gap"></figure>
+    <p class="note">You change the look in the <a href="#settings">settings menu</a>, on the page Screens. It is only for you.</p>
+  </div>
+</section>
+
+<section id="controls" class="band dark">
+  <div class="wrap">
+    <h2>Three keys to learn, and the book</h2>
+    <div class="cards three">
+      <div class="card key"><kbd>B</kbd><p>Open the pack you wear.</p></div>
+      <div class="card key"><kbd>Z</kbd><p>Hold for the pack wheel, point at something and let go. On 1.20.1 this is <b>G</b>.</p></div>
+      <div class="card key"><kbd>H</kbd><p>Swap the tool in your hand with the holster.</p></div>
+    </div>
+    <p class="note">Change them in the <a href="#settings">settings menu</a>, under Keys. There you can also pick a key that opens the settings.</p>
+    <p>Pick block works with the pack too. Middle-click a block you only have in the pack you wear, and a stack of it comes to your hotbar.</p>
+    <h3>The Outfitter’s Handbook</h3>
+    <div class="two">
+      <div><p>The first leather you pick up gives you the <a data-i="p:outfitters_handbook"></a>, free. It has a page for every item, and moving pictures of the stations at work.</p>
+      <ul>
+        <li>Plan any item, and the page What You Need lists the materials, how many you have, and the steps in order.</li>
+        <li>Shift-click an item anywhere in the book to plan it.</li>
+        <li>The project page collects up to 12 things you want to make. It counts what you carry, also inside your packs, and shows what is still missing.</li>
+      </ul></div>
+      <figure><img src="img/planner.webp" alt="The book open at What You Need, with a list of materials on the left and the steps on the right" loading="lazy" width="1200" height="732"><figcaption>What You Need, for a Basic Backpack.</figcaption></figure>
+    </div>
+    <h3>Find and move things faster</h3>
+    <div class="cards three">
+      <div class="card"><h3>Search the whole pack</h3><p>Search looks through every page and every pouch. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd> + <kbd>Enter</kbd> to the one before.</p></div>
+      <div class="card"><h3>Use the mouse wheel</h3><p>Over a stack, scroll down to send one away and up to get one. In the settings you can let it turn the pages instead.</p></div>
+      <div class="card"><h3>Turn the pages</h3><p>Click the arrows at the top of the pack, or press <kbd>Page Up</kbd> and <kbd>Page Down</kbd>.</p></div>
+    </div>
+    <h3 id="screen">The pack screen</h3>
+    <p>Tap a dot to see what that part does.</p>
+    <div class="screen"><div class="shot"><img src="img/screen.webp" alt="The backpack screen: an Ore Pouch and a Magnet on the left, search, sort and settings above the pack, the inventory under it, a Quartermaster and a Valve on the right" width="1470" height="1062"><div id="dots"></div></div><div class="panel" id="dotSay" aria-live="polite"></div></div>
+    <h3>The pack wheel</h3>
+    <p>This wheel shows the pack you built at the top. Tap a part to try it.</p>
+    <div class="wheelbox"><div id="wheel"></div><p id="wheelSay" class="panel" aria-live="polite"></p></div>
+    <p class="gap"><a href="#ingame">See more menus from the game.</a></p>
+  </div>
+</section>
+
+<section id="world" class="band">
+  <div class="wrap">
+    <h2>Lost packs wait in chests</h2>
+    <p class="lead">Travellers left packs behind, already worn and partly filled. This is the chance that a chest holds one.</p>
+    <div class="seg" id="lostKind" role="group" aria-label="Kind of lost pack"></div>
+    <p id="lostSay" aria-live="polite"></p>
+    <div class="two"><div id="lostBars"></div>
+    <figure><img src="img/lost.webp" alt="Tooltip of a found satchel: 5 of 18 slots used, lost by Dagny Saltwhistle" loading="lazy" width="900" height="490"><figcaption>The tooltip names who lost it.</figcaption></figure></div>
+    <h2>The Outfitter buys and sells</h2>
+    <p class="lead">Put an <a data-i="p:outfitters_bench"></a> near a villager without a job and it becomes an Outfitter. Each level adds two trades, picked from this list.</p>
+    <div class="seg" id="tradeLv" role="group" aria-label="Outfitter level"></div>
+    <div id="trades" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="settings" class="band dark">
+  <div class="wrap">
+    <h2>Change how the mod works</h2>
+    <p class="lead">Press the gear on top of the pack, then All settings. On Forge you can also use Config in the Mods list.</p>
+    <div class="chips" id="setPage" role="group" aria-label="Settings page"></div>
+    <div class="two gap"><div id="setSay" class="panel" aria-live="polite"></div><figure id="setPic"></figure></div>
+    <p class="note gap">Pages marked “Just for you” only change your own game. The other pages set the rules of the world, for everyone in it. In a single-player world you change them yourself. On a server, operators do.</p>
+    <h3 id="servers">Rules in a file</h3>
+    <p>Running a server? Choose the rules here and copy them into <code>config/packwright.json</code>. Then run <code>/packwright reload</code>.</p>
+    <div class="two">
+      <div class="panel form">
+        <label for="death">When a player dies, their packs</label>
+        <select id="death"><option value="place">are set down where they died (default)</option><option value="keep">come back with them</option><option value="drop">drop like any item</option></select>
+        <b id="lb">Balance</b><div class="seg" id="balance" role="group" aria-labelledby="lb"></div>
+        <p class="note" id="balSay" aria-live="polite"></p>
+        <label class="check"><input type="checkbox" id="stitching"><span>Grades come by chance. If off, everything comes out Fine</span></label>
+        <label class="check"><input type="checkbox" id="weight"><span>Heavy packs slow you down</span></label>
+        <label for="free">Full stacks you can carry before that <output id="freeSay"></output></label>
+        <input type="range" id="free" min="0" max="108" step="1" value="27">
+        <p class="note" id="weightSay"></p>
+        <div id="numRules"></div>
+      </div>
+      <div><button type="button" class="btn" id="copy">Copy</button><pre id="json"></pre></div>
+    </div>
+    <h3>What the balance changes</h3>
+    <div class="scroll"><table id="balTable"></table></div>
+    <p class="note">You can change it at any time. Nothing is deleted: a slot that closes stays in reach until you empty it.</p>
+    <h3>Commands for operators</h3>
+    <dl class="cmds">
+      <dt><code>/packwright stats</code></dt><dd>How many packs and pouches the world stores, and how full they are.</dd>
+      <dt><code>/packwright list &lt;player&gt;</code></dt><dd>The packs a player carries, with an ID you can click to copy.</dd>
+      <dt><code>/packwright inspect &lt;player&gt;</code></dt><dd>Opens the pack a player is wearing.</dd>
+      <dt><code>/packwright recover &lt;id&gt; &lt;tier&gt;</code></dt><dd>Gives you a new pack item tied to a stored ID, contents included. Use it to bring back a pack that was burnt or lost.</dd>
+      <dt><code>/packwright reload</code></dt><dd>Reads the settings file again and tells everyone on the server.</dd>
+    </dl>
+    <p class="note">Contents are kept by the world, not in the item. That is why a lost pack can be recovered, and why a copy made in creative opens the same storage.</p>
+  </div>
+</section>
+
+<section id="new" class="band">
+  <div class="wrap">
+    <h2>What is new</h2>
+    <p class="lead">The last versions, newest first.</p>
+    <div id="newList"></div>
+  </div>
+</section>
+
+<section id="items" class="band dark">
+  <div class="wrap">
+    <h2>Every item and its recipe</h2>
+    <div class="filters">
+      <input type="search" id="iq" placeholder="Search items or ingredients" aria-label="Search items or ingredients">
+      <div class="chips" id="icat" role="group" aria-label="Kind of item"></div>
+    </div>
+    <p id="iSay" class="note" aria-live="polite"></p>
+    <div id="grid"></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap"><p>Recipes and numbers come from the mod’s own files, version 0.19. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></div></footer>
+
+<dialog id="sheet" aria-labelledby="sheetName"><div class="sheetbar"><button type="button" class="btn small" id="back">Back</button><button type="button" class="btn small" id="close">Close</button></div><div id="sheetBody"></div></dialog>
+<dialog id="picker" aria-labelledby="pickName"><div class="sheetbar"><h2 id="pickName">Fill this socket</h2><button type="button" class="btn small" id="pickClose">Close</button></div><div id="pickBody"></div></dialog>
+
+<dialog id="viewer" aria-labelledby="viewName"><div class="sheetbar"><button type="button" class="btn small" id="viewPrev">Previous</button><span id="viewAt" class="note"></span><button type="button" class="btn small" id="viewNext">Next</button><button type="button" class="btn small" id="viewClose">Close</button></div><div id="viewBody"></div></dialog>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="stations.js"></script>
+<script src="gallery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="pack3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
