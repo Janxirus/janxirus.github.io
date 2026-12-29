@@ -16,7 +16,7 @@
     $('pic').innerHTML=`<img src="mods/${item.file}" width="${item.w}" height="${item.h}" alt="${t('The {} menu in the game',item.name)}" loading="lazy">`+dots.map(([x,y,n],i)=>`<button type="button" data-d="${i}" style="left:${x}%;top:${y}%" aria-label="${t(n)}" aria-pressed="${i===at.dot}"></button>`).join('');
     $('say').innerHTML=`<div><h3>${d?t(d[2]):item.name}</h3><p>${t(d?d[3]:item.say)}</p></div>`+(!d&&item.world?`<img src="mods/${item.world}" alt="${t('The {} in the world',item.name)}" loading="lazy">`:'');
     $('btns').innerHTML=`<a class="btn" href="${mod.guide}">${t('Open the full guide')}</a><a class="btn ghost" href="${mod.curse}" target="_blank" rel="noopener">${t('Get {} on CurseForge',mod.name)}</a>`;
-    $('note').textContent=t('Every picture is from the game and shows the newest version, which comes to CurseForge soon.');
+    $('note').textContent=t('Every picture is from the game and shows the newest version.');
     $('h').textContent=t('What {} does',mod.name);
     $('feats').innerHTML=mod.feats.map(([p,h,s])=>`<div class="ps-feat"><img src="mods/${p}" alt="" loading="lazy"><div><h3>${t(h)}</h3><p>${t(s)}</p></div></div>`).join('');
   }
