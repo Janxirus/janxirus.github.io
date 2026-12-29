@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stowhold guide</title>
+<meta name="description" content="Player guide to Stowhold, a storage mod for Minecraft 1.20.1 and 26.3: chests in five tiers, 17 special chests, every recipe, module and menu.">
+<link rel="canonical" href="https://janxirus.github.io/stowhold/">
+<link rel="icon" href="/logo-nav.png">
+<meta property="og:title" content="Stowhold guide">
+<meta property="og:description" content="Player guide to Stowhold, a storage mod for Minecraft 1.20.1 and 26.3: chests in five tiers, 17 special chests, every recipe, module and menu.">
+<meta property="og:url" content="https://janxirus.github.io/stowhold/">
+<meta property="og:image" content="https://janxirus.github.io/stowhold/img/together.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Chapters">
+  <div class="scroll">
+    <a href="/#packhold-stowhold">← Janxirus</a><a href="#pick">Containers</a><a href="#videos">Videos</a><a href="#start">First steps</a><a href="#tiers">Tiers</a><a href="#special">Special chests</a><a href="#stations">Stations</a><a href="#chances">Chances</a><a href="#room">Storeroom</a><a href="#modules">Modules</a><a href="#menus">Menus</a><a href="#pictures">All pictures</a><a href="#settings">Settings</a><a href="#keys">Keys</a><a href="#new">New</a><a href="#items">All items</a>
+  </div>
+  <button id="find" class="btn" type="button">Search</button>
+</nav>
+
+<header id="pick" class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Stowhold guide</h1>
+      <p>Everything in the storage mod, for Minecraft 26.3 on Fabric and 1.20.1 on Forge. Pick a container, a tier and a wood to see how it looks and what it takes to build. Tap any item in this guide to see how it is made.</p>
+      <p class="note">This guide is for version 0.15. If you have an older one, see <a href="#new">what is new</a>.</p>
+    </div>
+    <div class="builder">
+      <div class="stage">
+        <div id="view" class="cell" role="img"></div>
+        <p id="stats" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <h2 class="sr">Your container</h2>
+        <div class="row"><b id="lk">Container</b><div class="chips" id="kind" role="group" aria-labelledby="lk"></div></div>
+        <div class="row" id="tierRow"><b id="lt">Tier</b><div class="seg" id="tier" role="group" aria-labelledby="lt"></div></div>
+        <div class="row"><b id="lg">Grade</b><div class="seg" id="grade" role="group" aria-labelledby="lg"></div></div>
+        <div class="row"><b id="lw">Wood</b><div class="woods" id="wood" role="group" aria-labelledby="lw"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band list" aria-labelledby="lh2">
+  <div class="wrap">
+    <div class="headrow"><h2 id="lh2">Shopping list</h2><label class="check"><input type="checkbox" id="withStations"><span>Include the saw and the bench</span></label></div>
+    <p class="note" id="listFor"></p>
+    <div class="two">
+      <div><h3>Gather</h3><div id="raw"></div></div>
+      <div><h3>Then make, in this order</h3><ol id="order"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="band">
+  <div class="wrap">
+    <h2>Videos from the game</h2>
+    <p class="lead">Short films without sound. Press play, or open one full screen.</p>
+    <div class="films" id="films"></div>
+  </div>
+</section>
+
+<section id="start" class="band dark">
+  <div class="wrap">
+    <h2>From first log to storeroom</h2>
+    <p class="lead">Tick each step as you do it. This device remembers where you are.</p>
+    <div class="bar" aria-hidden="true"><i id="stepBar"></i></div>
+    <p id="stepSay" class="note" aria-live="polite"></p>
+    <ol id="steps"></ol>
+    <h3>Goals in the game</h3>
+    <p>Open the advancements screen with <kbd>L</kbd> and pick the Stowhold tab. Each goal says what to do next, so you can also learn the mod from there.</p>
+    <details><summary id="goalSay"></summary><div class="spots" id="goals"></div></details>
+    <h3>Installing the mod</h3>
+    <p>Install Fabric Loader 0.20.1 or newer for Minecraft 26.3. Then put the mod’s <code>.jar</code> and Fabric API 0.169.0+26.3 in your <code>mods</code> folder. Keep only one Stowhold jar there. It works alone and together with Packhold, our backpack mod.</p>
+    <p>Playing 1.20.1? There is a version for Forge 47.4.0. It has 11 woods, because Pale Oak and Poplar don’t exist there, and no Golem Bell. Everything else works the same.</p>
+    <p>Do you use a recipe viewer? JEI shows everything the bench, the saw and the kits make, and on 1.20.1 EMI does too. You don’t need either one.</p>
+  </div>
+</section>
+
+<section id="tiers" class="band">
+  <div class="wrap">
+    <h2>Five containers, five tiers</h2>
+    <p class="lead">Plain wood, then iron, gold, diamond and netherite. Use a kit on a container where it stands and it moves up one tier, contents and all.</p>
+    <div class="scroll"><table class="tiers" id="tierTable"></table></div>
+    <p class="note gap">These are Rough sizes. A Fine chest has one more row and a Masterwork chest two. Crates, drawers and casks hold a quarter more when Fine and half more as Masterwork. A Masterwork container also has room for one more module. You see the first four on its front, and the rest work inside.</p>
+    <p class="note">Tier and grade are two things. The tier is the size, up to Master and Grandmaster. The grade is how well a piece was made: Rough, Fine or Masterwork.</p>
+    <div id="kindCards"></div>
+    <h3>The Show Rack</h3>
+    <p>It is two blocks wide and two tall, with shelves you can see into. Use an item on a spot to put it there, use another to swap, and take it with an empty hand. The one you point at comes forward and says its name. A small rack from an older version keeps its items, and grows when you use it and there is room to its left and above.</p>
+    <div class="pics gap" id="rackPics"></div>
+    <h3>Amounts on the front</h3>
+    <p>Crates and drawers show how many stacks are inside and how many fit, like 12 / 64. Casks show buckets. The number’s card turns amber when it is almost full, and red when nothing more fits. You can change both in the <a href="#settings">settings</a>.</p>
+    <figure class="wide gap"><img src="img/amounts.webp" alt="Basic and Reinforced Drawers up close, each drawer with its item and a number like 12 / 16" width="1200" height="662" loading="lazy"></figure>
+    <figure class="wide gap"><img src="img/full.webp" alt="Crates up close: two amber numbers, 58.2 / 64 and 63.3 / 64, and a red one, 64 / 64" width="1200" height="519" loading="lazy"><figcaption>Amber is almost full, red is full.</figcaption></figure>
+    <h3>Crates and drawers like shelves</h3>
+    <p>Left click takes one, <kbd>Shift</kbd> + left click a stack, and right click stores. To break one, hit its frame, side or back, or hold <kbd>Left Alt</kbd>.</p>
+    <h3>Colours</h3>
+    <p>Sneak and use any dye on a crate or drawers to give it a strip of cloth in that colour. It costs one dye. Another dye changes it, and sneaking with shears takes it off.</p>
+    <div class="pics big gap" id="colourPics"></div>
+    <h3>Labels</h3>
+    <p>Use paper on a container to label it. The frame matches the tier. Learn makes the items inside belong there, or pick a whole group. One chest should say Anything else, for what no other chest wants.</p>
+    <div class="pics" id="labelPics"></div>
+    <div class="two gap">
+      <div><h3>Slots that remember</h3><p>Alt-click a slot with an item in it. It takes nothing else from then on, even when it is empty. Sorting fills those slots first.</p>
+      <h3>Search and sort</h3><p>They sit in the bar above the chest. Click the sort button to sort. Right-click it, or scroll over it, to change the order: name, amount or mod.</p>
+      <h3>Chest pages</h3><p>Big chests have tabs at the left, one for each page. <kbd>Page Up</kbd>, <kbd>Page Down</kbd> and the wheel beside the slots turn them. Search looks through all of them.</p>
+      <h3>The overview</h3><p>Click the numbers at the top right of a chest, like 40/54. Now you see each kind of item once, with how many there are. Click one to go to where it lies.</p></div>
+      <div><h3>Move things faster</h3><p>Scroll down over a stack to send one item away, and up to get one. <kbd>Ctrl</kbd> + click an item, or press <kbd>#</kbd>, to type how many you want.</p>
+      <h3>Store matching</h3><p>One button puts away what the chest already has. Your hotbar, locked slots and named things stay with you, and so do 16 torches and 16 food.</p>
+      <h3>Upgrade kits</h3><p>Use a kit on a container that stands in the world. A double chest takes one kit for each half. The <a data-i="s:basic_kit"></a> turns vanilla chests and barrels into Basic Chests.</p><div class="pics gap" id="kitPics"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="special" class="band dark">
+  <div class="wrap">
+    <h2>17 chests with a talent of their own</h2>
+    <p class="lead">These come in one tier and take no modules. Each does one thing no other chest does, and each comes in all 13 woods.</p>
+    <img class="lookpic" src="img/together.webp" width="1600" height="900" loading="lazy" alt="All 17 special chests on three wooden steps, each in another wood">
+    <div class="chips" id="specialJump" role="group" aria-label="Go to a special chest"></div>
+    <div id="specialCards"></div>
+  </div>
+</section>
+
+<section id="stations" class="band">
+  <div class="wrap">
+    <h2>The stations, step by step</h2>
+    <p class="lead">You work these by hand. While you hold one you see an outline of the room it takes. You can use any part of it, and breaking any part gives you the whole station back.</p>
+    <div id="howTo"></div>
+    <h3>On every station</h3>
+    <div id="nextAll"></div>
+    <h3>Stations inside a chest</h3>
+    <p>Four modules bring a normal Minecraft station along. Right-click the module in the chest’s menu to open it. Tabs lead to the others and back.</p>
+    <div class="coming inside" id="inside"></div>
+  </div>
+</section>
+
+<section id="chances" class="band dark">
+  <div class="wrap">
+    <h2>Your chances at the bench</h2>
+    <p class="lead">Containers and modules come out Rough, Fine or Masterwork by chance. An iron strap, gilded fittings and practice make better work more likely.</p>
+    <div class="game">
+      <div class="raise"><div class="row"><b id="os">Iron strap</b><div class="seg" id="strap" role="group" aria-labelledby="os"></div></div><div class="row"><b id="ot">Gilded fittings</b><div class="seg" id="thread" role="group" aria-labelledby="ot"></div></div></div>
+      <div class="row"><label for="practice"><b>Things you have made before:</b> <span id="practiceSay"></span></label><input type="range" id="practice" min="0" max="30" step="1"></div>
+      <div id="oddsBar" aria-hidden="true"></div>
+      <div class="grades" id="gradeCards"></div>
+      <div class="gamebar"><button type="button" class="btn big" id="make">Make one</button><p id="makeSay" aria-live="polite"></p></div>
+      <p class="note">Once you have a good piece, put it in the pattern slot and the bench copies it, grade and all.</p>
+    </div>
+  </div>
+</section>
+
+<section id="room" class="band">
+  <div class="wrap">
+    <h2>The storeroom</h2>
+    <p class="lead">Put containers side by side and they become one storeroom. Add a desk and you can search, craft and restock from all of them at once.</p>
+    <div id="roomCards"></div>
+    <h3 id="deskMenu">What is in the desk’s menu</h3>
+    <div class="screen">
+      <div class="shot"><img src="menus/desk.webp" alt="The desk’s menu: the stock on the left, crafting, Put away, kits and orders on the right" width="852" height="708" loading="lazy"><div id="dots"></div></div>
+      <div class="panel" id="dotSay" aria-live="polite"></div>
+    </div>
+    <div class="spots gap">
+      <div><h4>Favorites and latest</h4><p>The button at the top left switches from everything in the room to your favorites, and then to what you put in or took out last. Alt-click an item to make it a favorite. It stays in view when it runs out, with a red 0.</p></div>
+      <div><h4>Show links</h4><p>Closes the desk and lights up what it reaches. Containers glow gold and what joins them glows blue. Red is the first link that is missing. Nothing moves.</p></div>
+      <div><h4>From a recipe viewer</h4><p>With JEI, or EMI on 1.20.1, press the + beside a recipe while the desk is open. The desk lays it out from the room, and then from your bag. Hold Shift for as many as it can. If something is short it is marked red, and nothing moves.</p></div>
+    </div>
+    <div class="two gap">
+      <div><h3>Find</h3><p>Point at any item and press <kbd>V</kbd>. Every chest within 32 blocks that has it glows, even through walls.</p><figure class="wide gap"><img src="img/find.webp" alt="Two chests glowing after a search, with the words Found in 2 places" width="1270" height="380" loading="lazy"></figure></div>
+      <div><h3>Pocket Ledger</h3><p>Sneak and use a <a data-i="s:pocket_ledger"></a> on a desk. After that it shows what is in stock while you are away, as long as the storeroom is loaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="band dark">
+  <div class="wrap">
+    <h2>19 modules</h2>
+    <p class="lead">Use a module on a container to fit it, or put it in its slot in the menu. Sneak with an empty hand to take it off. The gold dot hides it on the front, and it keeps working.</p>
+    <div class="filters">
+      <input type="search" id="mq" placeholder="Search modules" aria-label="Search modules">
+      <div class="chips" id="mfor" role="group" aria-label="Modules that fit on"></div>
+    </div>
+    <p id="mSay" class="note" aria-live="polite"></p>
+    <div id="mods"></div>
+  </div>
+</section>
+
+<section id="menus" class="band">
+  <div class="wrap">
+    <h2>The menus</h2>
+    <p class="lead">A menu is made of the planks of the chest you open. Tap a picture to see it large.</p>
+    <h3>Choose how they look</h3>
+    <p>Every slot stays in its place, only the look changes. You choose in the <a href="#settings">settings menu</a>, on the page Chests, and it is only for you.</p>
+    <div class="seg" id="menuLook" role="group" aria-label="Menu look"></div>
+    <p id="menuLookSay" aria-live="polite"></p>
+    <div id="menuLookPic" class="lookpic"></div>
+    <h3>Every menu</h3>
+    <div class="chips" id="menuGroup" role="group" aria-label="Menus"></div>
+    <div class="pics big gap" id="menuPics"></div>
+  </div>
+</section>
+
+<section id="pictures" class="band dark">
+  <div class="wrap">
+    <h2>A picture of everything</h2>
+    <p class="lead">Each thing on its own. Choose a group, and for containers also the wood.</p>
+    <div class="chips" id="picGroup" role="group" aria-label="Pictures"></div>
+    <div class="woods gap" id="picWood" role="group" aria-label="Wood"></div>
+    <p id="picSay" class="note gap" aria-live="polite"></p>
+    <div class="pics" id="picGrid"></div>
+  </div>
+</section>
+
+<section id="settings" class="band">
+  <div class="wrap">
+    <h2>Change how the mod works</h2>
+    <p class="lead">Open a chest and click the small gear beside the search box. You can also pick a key for it.</p>
+    <div class="chips" id="setPage" role="group" aria-label="Settings page"></div>
+    <div class="two gap"><div id="setSay" class="panel" aria-live="polite"></div><div id="setPic"></div></div>
+    <p class="note gap">Pages marked “Just for you” only change your own game. “This world” counts for everyone who plays in it, and only the owner and operators can change it. A server keeps these rules in <code>config/stowhold.json</code>.</p>
+  </div>
+</section>
+
+<section id="keys" class="band dark">
+  <div class="wrap">
+    <h2>Keys to know</h2>
+    <dl class="cmds">
+      <dt><kbd>V</kbd></dt><dd>Find the item under the mouse, or in your hand, in chests near you. You can change this key in the <a href="#settings">settings</a>.</dd>
+      <dt><kbd>Alt</kbd> + click in a chest</dt><dd>Keep that slot for that item.</dd>
+      <dt><kbd>Alt</kbd> + click in your inventory at a desk</dt><dd>Put away leaves that slot alone.</dd>
+      <dt><kbd>Alt</kbd> + click an item in the desk’s list</dt><dd>Makes it a favorite, or takes the mark off.</dd>
+      <dt>Right-click or scroll over the sort button</dt><dd>Changes the order and sorts.</dd>
+      <dt>Right-click a module in a chest</dt><dd>Opens its station or its settings.</dd>
+      <dt><kbd>Shift</kbd> + click a kit at the desk</dt><dd>Saves what you carry as that kit.</dd>
+      <dt>Sneak with an empty hand</dt><dd>Takes a module off a container, a log off the saw, your materials off the bench, or opens the pack stand’s list.</dd>
+      <dt><kbd>Ctrl</kbd> + click an item, or <kbd>#</kbd></dt><dd>Type how many you want.</dd>
+      <dt><kbd>Page Up</kbd> and <kbd>Page Down</kbd></dt><dd>Turn the pages of a big chest.</dd>
+      <dt>Hold <kbd>Left Alt</kbd> and hit a crate</dt><dd>Breaks it from the front.</dd>
+      <dt>Sneak while placing a chest</dt><dd>Keeps it apart from the chest beside it.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="new" class="band">
+  <div class="wrap">
+    <h2>What is new</h2>
+    <p class="lead">The last versions, newest first.</p>
+    <div id="newList"></div>
+  </div>
+</section>
+
+<section id="items" class="band dark">
+  <div class="wrap">
+    <h2>Every item and its recipe</h2>
+    <div class="filters">
+      <input type="search" id="iq" placeholder="Search items or ingredients" aria-label="Search items or ingredients">
+      <div class="chips" id="icat" role="group" aria-label="Kind of item"></div>
+    </div>
+    <p id="iSay" class="note" aria-live="polite"></p>
+    <div id="grid"></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap"><p>Recipes, numbers and pictures come from the mod itself, version 0.15, December 29, 2026. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></div></footer>
+
+<dialog id="sheet" aria-labelledby="sheetName"><div class="sheetbar"><button type="button" class="btn small" id="back">Back</button><button type="button" class="btn small" id="close">Close</button></div><div id="sheetBody"></div></dialog>
+<dialog id="shot" aria-label="Picture"><div class="sheetbar"><span class="pair"><button type="button" class="btn small" id="prev">Previous</button><button type="button" class="btn small" id="next">Next</button></span><button type="button" class="btn small" id="shotClose">Close</button></div><div id="shotPic"></div><p id="shotCap" aria-live="polite"></p></dialog>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="stations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
