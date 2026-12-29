@@ -39,6 +39,7 @@ const INSIDE = [
 const NEWS = [
   ['Version 0.15', [
     ['Menus made of planks', 'Every menu has the shapes of the game’s own, made of the wood of the chest you open. The older looks are still in the settings.'],
+    ['Pages like a double chest', 'Since 0.15.2 a page is six rows at every GUI scale. Bigger chests have more page buttons at the side.'],
     ['A window for special chests', 'Eleven of them show in their menu what they do.'],
     ['Aging you can follow', 'Each slot shows how far it is, and the tooltip says what it becomes and when.']]],
   ['Version 0.14', [
